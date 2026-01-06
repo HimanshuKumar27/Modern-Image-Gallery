@@ -24,7 +24,7 @@ Refresh the page to see new random images appear in the gallery!
 - HTML5 - Semantic markup
 - CSS3 - Grid layout, Flexbox, animations
 - JavaScript (ES6+) - Fetch API, DOM manipulation
-- Pexels API - Random images
+- Pexels API - Free Random images
 
 ## 📊 API Limits
 ### Pexels API Free Tier:
