@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Image Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Pexels API Configuration
+        const API_KEY = 'sz1vmceHl2fTsrnN0RR5lEwB6BVYrzhKztwIaDa36JNxFv5KehWVfdfZ';
+        const API_URL = 'https://api.pexels.com/v1/curated';
+        
+        async function loadGalleryImages() {
+            const gallery = document.querySelector('.gallery');
+            gallery.innerHTML = '<div class="loading">Loading images...</div>';
+            
+            try {
+                // Fetch random page of curated photos
+                const randomPage = Math.floor(Math.random() * 50) + 1;
+                const response = await fetch(`${API_URL}?per_page=9&page=${randomPage}`, {
+                    headers: {
+                        'Authorization': API_KEY
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch images');
+                }
+                
+                const data = await response.json();
+                gallery.innerHTML = '';
+                
+                data.photos.forEach((photo, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+                    item.innerHTML = `
+                        <img src="${photo.src.medium}" 
+                             alt="${photo.alt || 'Gallery image ' + (index + 1)}"
+                             loading="lazy">
+                        <div class="overlay">
+                            <span class="image-title">${photo.alt || 'Beautiful Photo'}</span>
+                        </div>
+                    `;
+                    gallery.appendChild(item);
+                });
+            } catch (error) {
+                console.error('Error loading images:', error);
+                gallery.innerHTML = '<div class="error">Failed to load images. Please check your API key and try again.</div>';
+            }
+        }
+        
+        window.addEventListener('DOMContentLoaded', loadGalleryImages);
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Modern Image Gallery 📸</h1>
+        <p>Refresh to see new images</p>
+    </header>
+
+    <main class="container">
+        <div class="gallery">
+            <!-- Images will be loaded dynamically via JavaScript -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Modern Image Gallery | Images from Pexels</p>
+    </footer>
+</body>
+</html>
